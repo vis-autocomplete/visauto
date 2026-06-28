@@ -1,0 +1,18 @@
+{
+  "name": "visauto",
+  "version": "0.1.0",
+  "description": "Static VisAuto user interface.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "python3 build_static.py",
+    "check": "node --check web/js/main.js && node --check web/js/modules/client_runtime_bridge.js && node --check web/js/modules/local_preview_pipeline.js",
+    "smoke": "node tests/smoke_static.mjs"
+  },
+  "dependencies": {
+    "recommendation-engine": "git+https://github.com/vis-autocomplete/recommendation-engine.git#v0.1.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.61.0"
+  }
+}

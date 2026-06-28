@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visualization Autocomplete</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20260222a" />
+    <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png?v=20260222a" />
+    <link rel="shortcut icon" href="./assets/favicon.ico?v=20260222a" />
+    <link rel="stylesheet" href="./assets/styles.css?v=20260221d" />
+    <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+    <script src="https://cdn.jsdelivr.net/npm/diff@5/dist/diff.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-head">
+        <div class="topbar-title-row">
+          <h1>Visualization Autocomplete</h1>
+          <input id="datasetFile" type="file" accept=".csv,.json" />
+          <button id="startUpload" type="button" class="dataset-cta-btn">Upload Dataset</button>
+          <button id="useExampleDataset" type="button" class="dataset-cta-btn">Use Example Dataset</button>
+          <span id="datasetSourceName" class="dataset-source-name" aria-live="polite"></span>
+        </div>
+      </div>
+    </header>
+    <div id="datasetUploadModal" class="dataset-upload-modal" hidden aria-hidden="true">
+      <div class="dataset-upload-dialog" role="dialog" aria-modal="true" aria-labelledby="datasetUploadTitle">
+        <div class="dataset-upload-head">
+          <h2 id="datasetUploadTitle">Upload Dataset</h2>
+          <button
+            id="datasetUploadClose"
+            type="button"
+            class="dataset-upload-close-btn"
+            aria-label="Close upload dialog"
+          >
+            ×
+          </button>
+        </div>
+        <div
+          id="datasetUploadDropzone"
+          class="dataset-upload-dropzone"
+          tabindex="0"
+          role="button"
+          aria-label="Drop a CSV or JSON file here, or click to browse files"
+        >
+          <p class="dataset-upload-dropzone-title">Drag and drop a CSV or JSON file</p>
+          <p class="dataset-upload-dropzone-subtitle">or click here to browse files</p>
+        </div>
+        <p id="datasetUploadError" class="dataset-upload-error" aria-live="polite"></p>
+      </div>
+    </div>
+    <div id="exampleDatasetModal" class="dataset-upload-modal" hidden aria-hidden="true">
+      <div class="dataset-upload-dialog example-dataset-dialog" role="dialog" aria-modal="true" aria-labelledby="exampleDatasetTitle">
+        <div class="dataset-upload-head">
+          <h2 id="exampleDatasetTitle">Use Example Dataset</h2>
+          <button
+            id="exampleDatasetClose"
+            type="button"
+            class="dataset-upload-close-btn"
+            aria-label="Close example dataset dialog"
+          >
+            ×
+          </button>
+        </div>
+        <div id="exampleDatasetList" class="example-dataset-list" role="listbox" aria-label="Available example datasets"></div>
+        <p id="exampleDatasetError" class="dataset-upload-error" aria-live="polite"></p>
+        <div class="example-dataset-actions">
+          <button id="exampleDatasetCancel" type="button" class="dataset-cta-btn">Cancel</button>
+          <button id="exampleDatasetConfirm" type="button" class="dataset-cta-btn" disabled>Load Selected Dataset</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="layout">
+      <section class="main-column">
+        <section class="visualization-row">
+          <article class="view-panel">
+            <div class="current-view-head">
+              <div id="currentViewTabs" class="current-view-tabs" role="tablist" aria-label="Current view tabs">
+                <button
+                  id="currentViewTabViz"
+                  type="button"
+                  class="current-view-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-tab="visualization"
+                >
+                  Current visualization
+                </button>
+                <button
+                  id="currentViewTabDataset"
+                  type="button"
+                  class="current-view-tab active"
+                  role="tab"
+                  aria-selected="true"
+                  data-tab="dataset"
+                >
+                  Dataset table
+                </button>
+              </div>
+              <div id="currentExportControls" class="current-export-controls">
+                <button id="exportPngButton" type="button" class="export-btn">PNG</button>
+                <button id="exportSvgButton" type="button" class="export-btn">SVG</button>
+                <button id="exportPdfButton" type="button" class="export-btn">PDF</button>
+              </div>
+            </div>
+            <div class="current-view-stage">
+              <div id="currentView" class="chart-host current-pane is-hidden" hidden aria-hidden="true"></div>
+              <div id="currentDatasetView" class="dataset-host current-pane" aria-hidden="false">
+                <div id="datasetColumnSelection" class="dataset-column-selection"></div>
+                <div id="datasetTableHost" class="dataset-table-host"></div>
+              </div>
+            </div>
+            <div id="currentMarkHint" class="mark-guidance" aria-live="polite"></div>
+          </article>
+          <article class="view-panel ghost-panel">
+            <h2 id="ghostPanelTitle">Preview</h2>
+            <div id="ghostView" class="chart-host ghost"></div>
+          </article>
+        </section>
+
+        <section class="cards-row">
+          <div class="cards-header">
+            <div class="cards-title-row">
+              <div class="cards-heading-stack">
+                <h2>Option Cards</h2>
+                <div id="recommendationModeControls" class="recommendation-mode-controls is-hidden" aria-label="Recommendation mode"></div>
+              </div>
+              <div id="addMarkBox" class="add-mark-box">
+                <button id="addMarkButton" type="button" class="add-mark-btn">+ Add layer</button>
+                <button
+                  id="undoStepButton"
+                  type="button"
+                  class="history-step-btn undo-step-btn"
+                  aria-label="Undo step"
+                  title="Undo step"
+                >
+                  ⤺
+                </button>
+                <button
+                  id="redoStepButton"
+                  type="button"
+                  class="history-step-btn redo-step-btn"
+                  aria-label="Redo step"
+                  title="Redo step"
+                >
+                  ⤼
+                </button>
+                <span id="addMarkHint" class="add-mark-hint"></span>
+              </div>
+              <div id="actionRowNavigator" class="action-row-navigator" role="group" aria-label="Action row navigator">
+                <button id="phasePrevButton" type="button" class="phase-nav-btn phase-prev-btn" aria-label="Previous phase">←</button>
+                <button type="button" class="action-row-dot row-encoding" data-scope="encoding_only">Encoding</button>
+                <button type="button" class="action-row-dot row-refine" data-scope="transform_scale_only">Transform</button>
+                <button type="button" class="action-row-dot row-style" data-scope="style_only">Style</button>
+                <button id="phaseNextButton" type="button" class="phase-nav-btn phase-next-btn" aria-label="Next phase">→</button>
+              </div>
+              <strong class="cards-description"
+                >Recommendations are based on commonly used chart-edit action
+                sequences and combinations.</strong
+              >
+            </div>
+          </div>
+          <div id="trackTabs" class="track-tabs" role="tablist" aria-label="Mark tracks"></div>
+          <div class="cards-pane">
+            <div id="cardsContainer" class="cards"></div>
+          </div>
+        </section>
+
+        <section class="history-row">
+          <div class="history-title-row">
+            <h2>History</h2>
+            <span id="historyHoverMeta" class="history-hover-meta" aria-live="polite"></span>
+          </div>
+          <div id="historyContainer" class="history-list" aria-hidden="false"></div>
+        </section>
+      </section>
+
+      <article class="view-panel code-panel">
+        <div class="panel-title-row">
+          <h2>Code View</h2>
+          <div class="panel-title-actions">
+            <button id="codeFontDecreaseButton" type="button" class="panel-tool-btn code-font-btn" aria-label="Decrease code font size">-</button>
+            <button id="codeFontIncreaseButton" type="button" class="panel-tool-btn code-font-btn" aria-label="Increase code font size">+</button>
+            <button id="copyCodeButton" type="button" class="panel-tool-btn">Copy</button>
+            <button id="copyDebugButton" type="button" class="panel-tool-btn">Copy Debug</button>
+          </div>
+        </div>
+        <div id="codeView" class="code-host"></div>
+      </article>
+    </main>
+
+    <template id="cardTemplate">
+      <article class="option-card">
+        <header class="card-header">
+          <span class="card-title"></span>
+          <span class="badge"></span>
+        </header>
+        <div class="card-body">
+          <div class="error"></div>
+          <div class="pending-inputs"></div>
+        </div>
+        <footer class="card-actions">
+          <button class="commit-btn">Commit</button>
+        </footer>
+      </article>
+    </template>
+
+    <script type="module" src="./assets/app.js?v=20260221d"></script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "datasets": [
+    {
+      "name": "cars.json",
+      "format": "json",
+      "is_default": true,
+      "download_url": "./data/cars.json"
+    },
+    {
+      "name": "fashion_mnist_tsne.csv",
+      "format": "csv",
+      "is_default": false,
+      "download_url": "./data/fashion_mnist_tsne.csv"
+    },
+    {
+      "name": "football.json",
+      "format": "json",
+      "is_default": false,
+      "download_url": "./data/football.json"
+    },
+    {
+      "name": "gapminder.json",
+      "format": "json",
+      "is_default": false,
+      "download_url": "./data/gapminder.json"
+    },
+    {
+      "name": "imdb_top_1000.csv",
+      "format": "csv",
+      "is_default": false,
+      "download_url": "./data/imdb_top_1000.csv"
+    },
+    {
+      "name": "jobs.json",
+      "format": "json",
+      "is_default": false,
+      "download_url": "./data/jobs.json"
+    },
+    {
+      "name": "pokemon.csv",
+      "format": "csv",
+      "is_default": false,
+      "download_url": "./data/pokemon.csv"
+    }
+  ],
+  "default_dataset": "cars.json"
+}

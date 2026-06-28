@@ -1,0 +1,171 @@
+{
+  "action_alias_maps": {
+    "facet_channel_map": {
+      "column": "facet",
+      "facet": "facet",
+      "row": "facet"
+    },
+    "position_channel_map": {
+      "latitude": "latitude",
+      "latitude2": "latitude2",
+      "latitude_2": "latitude2",
+      "longitude": "longitude",
+      "longitude2": "longitude2",
+      "longitude_2": "longitude2",
+      "radius": "radius",
+      "radius2": "radius2",
+      "theta": "theta",
+      "theta2": "theta2",
+      "x": "x",
+      "x2": "x2",
+      "x_2": "x2",
+      "y": "y",
+      "y2": "y2",
+      "y_2": "y2"
+    },
+    "property_channel_map": {
+      "color": "color",
+      "description": "description",
+      "detail": "detail",
+      "fill": "fill",
+      "fill_opacity": "fillOpacity",
+      "fillopacity": "fillOpacity",
+      "opacity": "opacity",
+      "order": "order",
+      "shape": "shape",
+      "size": "size",
+      "stroke": "stroke",
+      "stroke_dash": "strokeDash",
+      "stroke_width": "strokeWidth",
+      "strokedash": "strokeDash",
+      "strokewidth": "strokeWidth",
+      "text": "text",
+      "url": "url",
+      "x_error": "xError",
+      "x_offset": "xOffset",
+      "xerror": "xError",
+      "xoffset": "xOffset"
+    },
+    "style_axis_target_map": {
+      "x": "x",
+      "y": "y"
+    },
+    "style_coord_target_map": {
+      "albersusa": "albersusa",
+      "autosize": "autosize",
+      "background": "background",
+      "column": "column",
+      "conicconformal": "conicconformal",
+      "conicequidistant": "conicequidistant",
+      "equalearth": "equalearth",
+      "equirectangular": "equirectangular",
+      "facet": "facet",
+      "layout": "layout",
+      "mercator": "mercator",
+      "naturalearth1": "naturalearth1",
+      "repeat": "repeat",
+      "resolve": "resolve",
+      "resolve_scale": "resolve_scale",
+      "resolvescale": "resolve_scale",
+      "row": "row",
+      "size": "size",
+      "view": "view"
+    },
+    "style_legend_target_map": {
+      "color": "color",
+      "shape": "shape",
+      "size": "size"
+    },
+    "style_scale_target_map": {
+      "color": "color",
+      "fill": "fill",
+      "resolve": "resolve",
+      "shape": "shape",
+      "size": "size",
+      "stroke": "stroke",
+      "theta": "theta",
+      "x": "x",
+      "y": "y"
+    },
+    "transform_op_map": {
+      "aggregate": "aggregate",
+      "bin": "bin",
+      "density": "density",
+      "extent": "extent",
+      "filter": "filter",
+      "flatten": "flatten",
+      "impute": "impute",
+      "joinaggregate": "joinaggregate",
+      "regression": "regression",
+      "sort": "sort",
+      "stack": "stack",
+      "time_unit": "timeUnit",
+      "timeunit": "timeUnit",
+      "window": "window"
+    }
+  },
+  "graph_data": {},
+  "node_descriptions": {},
+  "policy_constants": {
+    "dataset_limit_mb": 50,
+    "dataset_limit_rows": 500000,
+    "dataset_profile_policy": "client_profile_with_unit_normalization",
+    "deprecated_composition_prefixes": [
+      "coord.configure.layout.",
+      "coord.configure.repeat."
+    ],
+    "deprecated_exact_action_ids": [
+      "mark.add.kdeplot",
+      "transform.apply.calculate",
+      "transform.apply.fold",
+      "transform.apply.lookup",
+      "transform.apply.pivot"
+    ],
+    "encode_integrated_transform_ids": [
+      "transform.apply.aggregate",
+      "transform.apply.bin"
+    ],
+    "history_cap": 200,
+    "layer_sync_policy": "client_not_sync_default",
+    "mark_recommendation_policy": "client_static_ranked",
+    "repeatable_action_ids": [
+      "transform.apply.filter"
+    ],
+    "secondary_position_channels": [
+      "latitude2",
+      "longitude2",
+      "radius2",
+      "theta2",
+      "x2",
+      "y2"
+    ],
+    "soft_ignore_unsupported_reasons": [
+      "non_rendering_metadata",
+      "unknown_style_property",
+      "unsupported_composition_target",
+      "unsupported_legend_target",
+      "unsupported_mark_type",
+      "unsupported_transform_op"
+    ]
+  },
+  "recommender_constants": {
+    "non_pipeline_transform_penalty": {
+      "transform.apply.sort": -0.01,
+      "transform.apply.stack": -0.01,
+      "transform.apply.timeunit": -0.01
+    },
+    "pipeline_transform_bonus": {
+      "transform.apply.aggregate": 0.02,
+      "transform.apply.bin": 0.02,
+      "transform.apply.density": 0.02,
+      "transform.apply.extent": 0.01,
+      "transform.apply.filter": 0.03,
+      "transform.apply.flatten": 0.015,
+      "transform.apply.impute": 0.015,
+      "transform.apply.joinaggregate": 0.02,
+      "transform.apply.regression": 0.02,
+      "transform.apply.window": 0.02
+    }
+  },
+  "runtime_contract_version": "2026-02-23.1"
+}
